@@ -60,6 +60,13 @@ exports.register = async (req, res) => {
             });
         }
 
+        const emailDomain = normalizedEmail.split("@")[1];
+        if (emailDomain !== "edu.ph" && !emailDomain.endsWith(".edu.ph")) {
+            return res.status(400).render("auth/register", {
+                error: "Use an education email address ending in .edu.ph."
+            });
+        }
+
         const [existing] = await pool.execute(
             "SELECT id FROM users WHERE email = ? OR student_id = ?",
             [normalizedEmail, studentId]
@@ -73,16 +80,32 @@ exports.register = async (req, res) => {
 
         const hashedPassword = await bcrypt.hash(password, 12);
 
-        await pool.execute(
-            `INSERT INTO users (student_id, name, email, password, role)
-             VALUES (?, ?, ?, ?, 'student')`,
-            [
-                studentId,
-                normalizedName,
-                normalizedEmail,
-                hashedPassword
-            ]
-        );
+        const connection = await pool.getConnection();
+        try {
+            await connection.beginTransaction();
+            const [lastRows] = await connection.execute(
+                "SELECT id FROM users ORDER BY id DESC LIMIT 1 FOR UPDATE"
+            );
+            const nextId = lastRows.length > 0 ? Number(lastRows[0].id) + 1 : 1;
+
+            await connection.execute(
+                `INSERT INTO users (id, student_id, name, email, password, role)
+                 VALUES (?, ?, ?, ?, ?, 'student')`,
+                [
+                    nextId,
+                    studentId,
+                    normalizedName,
+                    normalizedEmail,
+                    hashedPassword
+                ]
+            );
+            await connection.commit();
+        } catch (error) {
+            await connection.rollback();
+            throw error;
+        } finally {
+            connection.release();
+        }
 
         return res.redirect("/login");
     } catch (error) {

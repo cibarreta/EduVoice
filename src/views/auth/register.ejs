@@ -7,6 +7,7 @@
     <title>EduVoice</title>
     <link rel="icon" type="image/png" href="/images/eduvoice-mark.png">
     <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/script.js" defer></script>
 </head>
 <body class="auth-page">
     <header class="auth-header">
@@ -77,16 +78,39 @@
                     </div>
                     <div class="auth-field">
                         <label for="email">Email address</label>
-                        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                        <input id="email" name="email" type="email" autocomplete="email" pattern=".+@([A-Za-z0-9-]+\.)*edu\.ph" title="Use an email address ending in .edu.ph." placeholder="you@school.edu.ph" required>
+                        <small class="auth-field-hint">Only .edu.ph email addresses are accepted.</small>
                     </div>
                     <div class="auth-field">
                         <label for="password">Password</label>
-                        <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" aria-describedby="password-hint" placeholder="At least 8 characters" required>
+                        <div class="password-input-wrap">
+                            <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" aria-describedby="password-hint" placeholder="At least 8 characters" required>
+                            <button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-controls="password" aria-pressed="false">
+                                <svg class="password-eye-open" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                                    <circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.8"/>
+                                </svg>
+                                <svg class="password-eye-closed" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M3 3l18 18M10.6 7.2A10.7 10.7 0 0 1 12 7c6 0 9.5 5 9.5 5a15 15 0 0 1-2.1 2.3M14.1 14.1A3 3 0 0 1 9.9 9.9M6.2 8.2A14.7 14.7 0 0 0 2.5 12s3.5 5 9.5 5c1.1 0 2.1-.17 3-.45" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
                         <small class="auth-field-hint" id="password-hint">Use at least 8 characters.</small>
                     </div>
                     <div class="auth-field">
                         <label for="confirm_password">Confirm password</label>
-                        <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" minlength="8" required>
+                        <div class="password-input-wrap">
+                            <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" minlength="8" required>
+                            <button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-controls="confirm_password" aria-pressed="false">
+                                <svg class="password-eye-open" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                                    <circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.8"/>
+                                </svg>
+                                <svg class="password-eye-closed" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M3 3l18 18M10.6 7.2A10.7 10.7 0 0 1 12 7c6 0 9.5 5 9.5 5a15 15 0 0 1-2.1 2.3M14.1 14.1A3 3 0 0 1 9.9 9.9M6.2 8.2A14.7 14.7 0 0 0 2.5 12s3.5 5 9.5 5c1.1 0 2.1-.17 3-.45" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
                     <label class="agreement-checkbox" for="agreement">
                         <input id="agreement" name="agreement" type="checkbox" value="yes" required>
