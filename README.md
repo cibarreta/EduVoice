@@ -131,10 +131,9 @@ temporary secret and is rejected in production.
 
 ## Password reset email
 
-Configure `SMTP_HOST` and `SMTP_FROM` in `.env` to enable password reset email.
-Set `SMTP_PORT` and `SMTP_SECURE` to match the mail provider, and set
-`SMTP_USER` and `SMTP_PASS` when SMTP authentication is required. Set
-`APP_BASE_URL` to the public application URL so reset links point to the right
-host. Reset links expire after 30 minutes and can only be used once. Run
-`npm run db:setup` to create the password reset token table on an existing
+Configure `RESEND_API_KEY` and `EMAIL_FROM` to send password reset emails
+through the Resend API. Verify the sender domain with Resend before sending to
+users. Set `APP_BASE_URL` to the public application URL so reset links point to
+the right host. Reset links expire after 30 minutes and can only be used once.
+Run `npm run db:setup` to create the password reset token table on an existing
 database.

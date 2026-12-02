@@ -2,7 +2,7 @@
 const bcrypt = require("bcryptjs");
 const crypto = require("crypto");
 const pool = require("../config/database");
-const { createTransporter, sendPasswordResetEmail } = require("../services/email");
+const { createEmailClient, sendPasswordResetEmail } = require("../services/email");
 
 const RESET_TOKEN_TTL_MINUTES = 30;
 
@@ -139,7 +139,7 @@ exports.requestPasswordReset = async (req, res) => {
     }
 
     try {
-        const transporter = createTransporter();
+        const emailClient = createEmailClient();
         const [users] = await pool.execute(
             "SELECT id, name, email FROM users WHERE email = ? AND is_active = 1",
             [email]
@@ -171,7 +171,7 @@ exports.requestPasswordReset = async (req, res) => {
             }
 
             try {
-                await sendPasswordResetEmail(user, token, transporter);
+                await sendPasswordResetEmail(user, token, emailClient);
             } catch (error) {
                 try {
                     await pool.execute(
