@@ -122,6 +122,9 @@ async function migrateFeatureSchema(connection, escapedDatabaseName) {
         connection, escapedDatabaseName, "users", "department_id", "INT UNSIGNED NULL"
     );
     await ensureColumn(
+        connection, escapedDatabaseName, "users", "profile_picture_key", "VARCHAR(80) NULL"
+    );
+    await ensureColumn(
         connection, escapedDatabaseName, "feedback", "priority",
         "ENUM('Low', 'Normal', 'High', 'Urgent') NOT NULL DEFAULT 'Normal'"
     );

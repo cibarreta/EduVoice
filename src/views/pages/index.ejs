@@ -31,7 +31,7 @@
                             <form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>"><button class="button button-outline" type="submit">Logout</button></form>
                         <% } else if (user && user.role === "admin") { %>
                             <a class="button button-outline" href="/admin/dashboard">Admin Dashboard</a>
-                            <a class="button button-primary nav-primary" href="/admin/feedback">Manage Feedback</a>
+                            <a class="button button-primary nav-primary" href="/admin/submissions">Manage Submissions</a>
                             <form action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>"><button class="button button-outline" type="submit">Logout</button></form>
                         <% } else { %>
                             <a class="login-link" href="/login">Login</a>

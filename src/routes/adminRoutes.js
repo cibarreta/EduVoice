@@ -7,8 +7,8 @@ const adminController = require("../controllers/adminController");
 
 router.get("/dashboard", isAdmin, adminController.dashboard);
 
-router.get("/feedback", isAdmin, adminController.listFeedback);
-router.get("/suggestions", isAdmin, adminController.listSuggestions);
+router.get("/feedback", isAdmin, (req, res) => res.redirect("/admin/submissions"));
+router.get("/suggestions", isAdmin, (req, res) => res.redirect("/admin/submissions"));
 router.get("/submissions", isAdmin, adminController.listAllSubmissions);
 
 router.get("/submissions/:id", isAdmin, adminController.submissionDetails);

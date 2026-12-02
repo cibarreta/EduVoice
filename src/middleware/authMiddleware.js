@@ -18,7 +18,7 @@ function authorizeRoles(...allowedRoles) {
 
         try {
             const [rows] = await pool.execute(
-                "SELECT role, is_active, student_id FROM users WHERE id = ?",
+                "SELECT role, is_active, student_id, profile_picture_key FROM users WHERE id = ?",
                 [req.session.user.id]
             );
             if (rows.length === 0 || !rows[0].is_active) {
@@ -30,6 +30,7 @@ function authorizeRoles(...allowedRoles) {
 
             req.session.user.role = rows[0].role;
             req.session.user.student_id = rows[0].student_id;
+            req.session.user.profile_picture_key = rows[0].profile_picture_key;
             console.log("AUTH CHECK:", {
             sessionUserId: req.session.user.id,
             databaseUserId: rows[0].id,

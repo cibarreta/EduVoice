@@ -137,3 +137,11 @@ with Resend before sending to users. Set `APP_BASE_URL` to the public
 application URL so reset links point to the right host. Reset links expire
 after 30 minutes and can only be used once. Run `npm run db:setup` to create the
 password reset token table on an existing database.
+
+## Profile pictures
+
+Profile pictures are limited to JPEG, PNG, or WebP files up to 2 MB. For
+production, attach a Render persistent disk mounted at `/var/data` and set
+`PROFILE_PICTURE_DIR=/var/data/profile-pictures` in the service environment.
+Run `npm run db:setup` on an existing database to add the profile-picture
+column.
