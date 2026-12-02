@@ -24,6 +24,7 @@ router.get("/submissions/:id", isStudent, studentController.submissionDetails);
 
 router.get("/profile", isStudent, studentController.showProfile);
 router.post("/profile/update-name", isStudent, studentController.updateName);
+router.post("/profile/update-student-id", isStudent, studentController.updateStudentId);
 router.post("/profile/change-password", isStudent, studentController.changePassword);
 
 router.get("/my-feedback", isStudent, (req, res) => {

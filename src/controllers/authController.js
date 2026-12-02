@@ -23,13 +23,11 @@ exports.showRegister = (req, res) => {
 exports.register = async (req, res) => {
     try {
         const body = req.body && typeof req.body === "object" ? req.body : {};
-        const { student_id, name, email, password, confirm_password } = body;
-        const studentId = typeof student_id === "string" ? student_id.trim() : "";
+        const { name, email, password, confirm_password } = body;
         const normalizedName = typeof name === "string" ? name.trim() : "";
         const normalizedEmail = typeof email === "string" ? email.trim().toLowerCase() : "";
 
         if (
-            !studentId ||
             !normalizedName ||
             !normalizedEmail ||
             typeof password !== "string" ||
@@ -52,11 +50,10 @@ exports.register = async (req, res) => {
         if (
             password.length < 8 ||
             normalizedName.length > 150 ||
-            studentId.length > 50 ||
             !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)
         ) {
             return res.status(400).render("auth/register", {
-                error: "Enter a valid name, student ID, email, and password of at least 8 characters."
+                error: "Enter a valid name and email, and a password of at least 8 characters."
             });
         }
 
@@ -68,13 +65,13 @@ exports.register = async (req, res) => {
         }
 
         const [existing] = await pool.execute(
-            "SELECT id FROM users WHERE email = ? OR student_id = ?",
-            [normalizedEmail, studentId]
+            "SELECT id FROM users WHERE email = ?",
+            [normalizedEmail]
         );
 
         if (existing.length > 0) {
             return res.status(409).render("auth/register", {
-                error: "Email or student ID is already registered."
+                error: "Email is already registered."
             });
         }
 
@@ -89,11 +86,10 @@ exports.register = async (req, res) => {
             const nextId = lastRows.length > 0 ? Number(lastRows[0].id) + 1 : 1;
 
             await connection.execute(
-                `INSERT INTO users (id, student_id, name, email, password, role)
-                 VALUES (?, ?, ?, ?, ?, 'student')`,
+                `INSERT INTO users (id, name, email, password, role)
+                 VALUES (?, ?, ?, ?, 'student')`,
                 [
                     nextId,
-                    studentId,
                     normalizedName,
                     normalizedEmail,
                     hashedPassword
@@ -317,7 +313,7 @@ exports.login = async (req, res) => {
         }
 
         const [users] = await pool.execute(
-            `SELECT id, name, email, password, role, is_active
+            `SELECT id, student_id, name, email, password, role, is_active
              FROM users
              WHERE email = ?`,
             [email.trim().toLowerCase()]
@@ -343,6 +339,7 @@ exports.login = async (req, res) => {
 
             req.session.user = {
                 id: user.id,
+                student_id: user.student_id,
                 name: user.name,
                 email: user.email,
                 role: user.role

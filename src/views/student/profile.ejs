@@ -64,6 +64,37 @@
                 <div class="form-card">
                     <div class="form-card-header">
                         <div>
+                            <h2>Student ID</h2>
+                            <p>Add or update your student ID. This is optional.</p>
+                        </div>
+                        <div class="form-icon icon-blue">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v14H4zM8 9h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                    </div>
+                    <form class="submission-form" action="/student/profile/update-student-id" method="POST">
+                        <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
+                        <div class="form-field">
+                            <label for="student_id">Student ID</label>
+                            <div class="input-wrap">
+                                <input
+                                    type="text"
+                                    id="student_id"
+                                    name="student_id"
+                                    value="<%= typeof user !== 'undefined' ? user.student_id || '' : '' %>"
+                                    maxlength="50"
+                                    autocomplete="off"
+                                >
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button class="button button-primary" type="submit">Save Student ID</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="form-card">
+                    <div class="form-card-header">
+                        <div>
                             <h2>Edit Name</h2>
                             <p>Update your display name.</p>
                         </div>

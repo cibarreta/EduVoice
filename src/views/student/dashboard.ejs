@@ -32,6 +32,9 @@
                     <p class="eyebrow"><span class="eyebrow-dot"></span> Student Dashboard</p>
                     <h1>Welcome, <%= user.name %>!</h1>
                     <p class="page-subtitle">Track your submissions and share your voice with the school.</p>
+                    <% if (user.student_id) { %>
+                        <p class="page-subtitle">Student ID: <strong><%= user.student_id %></strong></p>
+                    <% } %>
                 </div>
             </section>
 

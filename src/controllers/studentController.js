@@ -300,6 +300,37 @@ exports.updateName = async (req, res) => {
     }
 };
 
+exports.updateStudentId = async (req, res) => {
+    const studentId = typeof req.body?.student_id === "string"
+        ? req.body.student_id.trim()
+        : "";
+
+    if (studentId.length > 50) {
+        req.session.error = "Student ID must be 50 characters or fewer.";
+        return res.redirect("/student/profile");
+    }
+
+    try {
+        await db.execute(
+            "UPDATE users SET student_id = ? WHERE id = ?",
+            [studentId || null, req.session.user.id]
+        );
+        req.session.user.student_id = studentId || null;
+        req.session.success = studentId
+            ? "Student ID saved successfully."
+            : "Student ID removed successfully.";
+        res.redirect("/student/profile");
+    } catch (error) {
+        if (error.code === "ER_DUP_ENTRY" || error.errno === 1062) {
+            req.session.error = "That Student ID is already registered to another account.";
+            return res.redirect("/student/profile");
+        }
+        console.error("Unable to update Student ID:", error);
+        req.session.error = "Unable to update Student ID.";
+        res.redirect("/student/profile");
+    }
+};
+
 exports.changePassword = async (req, res) => {
     try {
         const body = req.body && typeof req.body === "object" ? req.body : {};

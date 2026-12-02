@@ -69,10 +69,6 @@
                 <form class="auth-form" action="/register" method="POST">
                     <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
                     <div class="auth-field">
-                        <label for="student_id">Student ID</label>
-                        <input id="student_id" name="student_id" type="text" autocomplete="username" placeholder="Enter your student ID" required>
-                    </div>
-                    <div class="auth-field">
                         <label for="name">Full name</label>
                         <input id="name" name="name" type="text" autocomplete="name" placeholder="Enter your full name" required>
                     </div>
