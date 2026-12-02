@@ -5,6 +5,10 @@ const schoolDepartments = require("../config/schoolDepartments");
 const { recordAudit } = require("../services/auditLog");
 const { notifyActiveAdmins } = require("../services/notifications");
 const {
+    createEmailClient,
+    sendSubmissionConfirmationEmail
+} = require("../services/email");
+const {
     AttachmentValidationError,
     storeAttachments,
     deleteStoredFiles
@@ -181,7 +185,25 @@ async function processSubmission(req, res, forcedType) {
         });
 
         const ticketNumber = `EV-${String(feedbackId).padStart(6, "0")}`;
+        let confirmationSent = false;
+        try {
+            const emailClient = createEmailClient();
+            await sendSubmissionConfirmationEmail(
+                req.session.user,
+                { type, ticketNumber },
+                emailClient
+            );
+            confirmationSent = true;
+        } catch (error) {
+            console.error("Unable to send submission confirmation email:", error.message);
+        }
+
         req.session.success = `${type === "feedback" ? "Feedback" : "Suggestion"} submitted successfully. Ticket number: ${ticketNumber}.`;
+        if (confirmationSent) {
+            req.session.success += ` A confirmation email was sent to ${req.session.user.email}.`;
+        } else {
+            req.session.error = "Your submission was saved, but we couldn't send a confirmation email.";
+        }
         res.redirect("/student/submissions");
     } catch (error) {
         if (error instanceof AttachmentValidationError) {

@@ -1,6 +1,10 @@
 const assert = require("node:assert/strict");
 const { afterEach, test } = require("node:test");
-const { createEmailClient, sendPasswordResetEmail } = require("../src/services/email");
+const {
+    createEmailClient,
+    sendPasswordResetEmail,
+    sendSubmissionConfirmationEmail
+} = require("../src/services/email");
 
 const envKeys = ["RESEND_API_KEY", "EMAIL_FROM", "APP_BASE_URL", "NODE_ENV"];
 const originalEnv = Object.fromEntries(envKeys.map((key) => [key, process.env[key]]));
@@ -69,4 +73,28 @@ test("reports Resend API errors", async () => {
         sendPasswordResetEmail({ name: "Student", email: "student@example.com" }, "token", createEmailClient()),
         /Resend API request failed with status 401: Invalid API key/
     );
+});
+
+test("sends a ticketed confirmation for a feedback or suggestion submission", async () => {
+    process.env.RESEND_API_KEY = "test-api-key";
+    process.env.EMAIL_FROM = "EduVoice <no-reply@example.com>";
+    process.env.APP_BASE_URL = "https://eduvoice.site";
+
+    let request;
+    global.fetch = async (url, options) => {
+        request = { url, options };
+        return { ok: true, status: 200 };
+    };
+
+    await sendSubmissionConfirmationEmail(
+        { name: "<Student>", email: "student@example.com" },
+        { type: "suggestion", ticketNumber: "EV-000123" },
+        createEmailClient()
+    );
+
+    const body = JSON.parse(request.options.body);
+    assert.deepEqual(body.to, ["student@example.com"]);
+    assert.equal(body.subject, "Confirmation: EduVoice suggestion submitted");
+    assert.match(body.text, /EV-000123/);
+    assert.match(body.html, /&lt;Student&gt;/);
 });
