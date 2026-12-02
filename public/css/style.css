@@ -5673,6 +5673,10 @@ textarea[aria-invalid="true"] {
     display: block;
 }
 
+.submissions-filters-panel {
+    display: block;
+}
+
 .app-shell .users-filters-grid {
     grid-template-columns: minmax(0, 2.5fr) minmax(150px, 1fr) auto;
 }

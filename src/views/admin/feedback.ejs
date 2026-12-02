@@ -35,7 +35,7 @@
                 </div>
             </section>
 
-            <form class="filters-panel" method="GET" action="<%= showAllSubmissions ? '/admin/submissions' : '/admin/feedback' %>">
+            <form class="filters-panel <%= showAllSubmissions ? 'submissions-filters-panel' : '' %>" method="GET" action="<%= showAllSubmissions ? '/admin/submissions' : '/admin/feedback' %>">
                 <div class="filters-grid">
                     <div class="field">
                         <label for="search">Search</label>
