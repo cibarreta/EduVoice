@@ -33,9 +33,18 @@
                     <h1><%= showAllSubmissions ? "All Submissions" : "Feedback Submissions" %></h1>
                     <p><%= showAllSubmissions ? "Review and manage all feedback and suggestions." : "Review and manage all student feedback submissions." %></p>
                 </div>
+                <% if (showAllSubmissions) { %>
+                    <div class="filters-actions submissions-header-actions">
+                        <button type="submit" form="submissions-filters-form" class="btn btn-primary">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            Filter
+                        </button>
+                        <a href="/admin/submissions" class="btn btn-outline">Clear</a>
+                    </div>
+                <% } %>
             </section>
 
-            <form class="filters-panel <%= showAllSubmissions ? 'submissions-filters-panel' : '' %>" method="GET" action="<%= showAllSubmissions ? '/admin/submissions' : '/admin/feedback' %>">
+            <form id="submissions-filters-form" class="filters-panel <%= showAllSubmissions ? 'submissions-filters-panel' : '' %>" method="GET" action="<%= showAllSubmissions ? '/admin/submissions' : '/admin/feedback' %>">
                 <div class="filters-grid">
                     <div class="field">
                         <label for="search">Search</label>
@@ -102,13 +111,15 @@
                             <option value="title" <%= selectedSort === 'title' ? 'selected' : '' %>>Title</option>
                         </select>
                     </div>
-                    <div class="filters-actions">
-                        <button type="submit" class="btn btn-primary">
-                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                            Filter
-                        </button>
-                        <a href="<%= showAllSubmissions ? '/admin/submissions' : '/admin/feedback' %>" class="btn btn-outline">Clear</a>
-                    </div>
+                    <% if (!showAllSubmissions) { %>
+                        <div class="filters-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                Filter
+                            </button>
+                            <a href="/admin/feedback" class="btn btn-outline">Clear</a>
+                        </div>
+                    <% } %>
                 </div>
             </form>
 
