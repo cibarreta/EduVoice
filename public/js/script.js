@@ -1,18 +1,4 @@
 (() => {
-    const profilePictureUrl = document.querySelector('meta[name="profile-picture-url"]')?.content;
-    if (profilePictureUrl) {
-        document.querySelectorAll(".topbar-user-avatar, .profile-avatar-lg").forEach((avatar) => {
-            const fallback = avatar.textContent.trim();
-            const image = document.createElement("img");
-            image.alt = "";
-            image.addEventListener("error", () => {
-                avatar.replaceChildren(document.createTextNode(fallback));
-            }, { once: true });
-            image.src = profilePictureUrl;
-            avatar.replaceChildren(image);
-        });
-    }
-
     document.querySelectorAll("[data-password-toggle]").forEach((button) => {
         button.addEventListener("click", () => {
             const inputId = button.getAttribute("aria-controls");

@@ -64,28 +64,6 @@
                 <div class="form-card">
                     <div class="form-card-header">
                         <div>
-                            <h2>Profile Picture</h2>
-                            <p>Upload a JPEG, PNG, or WebP image up to 2 MB.</p>
-                        </div>
-                        <div class="form-icon icon-blue">
-                            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-                        </div>
-                    </div>
-                    <form class="submission-form" action="/profile/picture" method="POST" enctype="multipart/form-data">
-                        <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
-                        <div class="form-field">
-                            <label for="profile_picture">Choose picture</label>
-                            <input id="profile_picture" name="profile_picture" type="file" accept="image/jpeg,image/png,image/webp" required>
-                        </div>
-                        <div class="form-actions">
-                            <button class="button button-primary" type="submit">Upload Picture</button>
-                        </div>
-                    </form>
-                </div>
-
-                <div class="form-card">
-                    <div class="form-card-header">
-                        <div>
                             <h2>Student ID</h2>
                             <p>Add or update your student ID. This is optional.</p>
                         </div>

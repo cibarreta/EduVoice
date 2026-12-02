@@ -2,9 +2,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="<%= typeof description !== 'undefined' ? description : 'EduVoice gives students a simple, organized way to share feedback and ideas that can help improve their school community.' %>">
 <meta name="theme-color" content="#12356a">
-<% if (typeof user !== "undefined" && user && user.profile_picture_key) { %>
-<meta name="profile-picture-url" content="/profile/picture?v=<%= encodeURIComponent(user.profile_picture_key) %>">
-<% } %>
 <link rel="icon" type="image/png" href="/images/eduvoice-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

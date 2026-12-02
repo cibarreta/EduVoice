@@ -313,7 +313,7 @@ exports.login = async (req, res) => {
         }
 
         const [users] = await pool.execute(
-            `SELECT id, student_id, profile_picture_key, name, email, password, role, is_active
+            `SELECT id, student_id, name, email, password, role, is_active
              FROM users
              WHERE email = ?`,
             [email.trim().toLowerCase()]
@@ -340,7 +340,6 @@ exports.login = async (req, res) => {
             req.session.user = {
                 id: user.id,
                 student_id: user.student_id,
-                profile_picture_key: user.profile_picture_key,
                 name: user.name,
                 email: user.email,
                 role: user.role

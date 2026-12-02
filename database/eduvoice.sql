@@ -251,7 +251,6 @@ INSERT INTO `sessions` (`session_id`, `expires`, `data`) VALUES
 CREATE TABLE `users` (
   `id` int(10) UNSIGNED NOT NULL,
   `student_id` varchar(50) DEFAULT NULL,
-  `profile_picture_key` varchar(80) DEFAULT NULL,
   `name` varchar(150) NOT NULL,
   `email` varchar(254) NOT NULL,
   `password` varchar(255) NOT NULL,

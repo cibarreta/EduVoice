@@ -4768,15 +4768,6 @@ body,
     letter-spacing: -0.01em;
 }
 
-.topbar-user-avatar img,
-.profile-avatar-lg img {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-    border-radius: inherit;
-}
-
 .topbar-user-meta {
     display: flex;
     flex-direction: column;
