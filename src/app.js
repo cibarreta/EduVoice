@@ -122,8 +122,7 @@ app.use((req, res, next) => {
                 "/student/submit-feedback",
                 "/student/submit-suggestion",
                 "/student/submit",
-                "/feedback/submit",
-                "/profile/picture"
+                "/feedback/submit"
             ].includes(req.path);
 
         if (
@@ -171,7 +170,6 @@ const staffRoutes = require("./routes/staffRoutes");
 const feedbackRoutes = require("./routes/feedbackRoutes");
 const adminFeedbackRoutes = require("./routes/adminFeedbackRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
-const profileRoutes = require("./routes/profileRoutes");
 
 app.use("/student", studentRoutes);
 
@@ -182,7 +180,6 @@ app.use("/feedback", feedbackRoutes);
 
 app.use("/admin/feedback", adminFeedbackRoutes);
 app.use("/", notificationRoutes);
-app.use("/", profileRoutes);
 
 app.use((req, res) => {
     res.status(404).render("errors/404", {

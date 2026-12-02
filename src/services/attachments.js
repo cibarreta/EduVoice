@@ -124,7 +124,6 @@ async function getAttachmentPath(storageKey) {
 module.exports = {
     MIME_EXTENSIONS,
     AttachmentValidationError,
-    hasValidSignature,
     storageDirectory,
     storeAttachments,
     deleteStoredFiles,
