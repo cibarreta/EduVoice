@@ -77,9 +77,19 @@ Tourism, Hospitality and Business Management, and Buhi Campus) and safely adds
 the feature columns to an existing EduVoice database. Re-run `npm run db:setup`
 after upgrading to apply the migration.
 
-If an existing database's `feedback_attachments.id` column is not
-auto-incrementing, run `npm run db:migrate-attachment-id` once after deploying.
-It preserves the column's numeric type and requires an existing unique index.
+For an existing TiDB database, run these statements once in the TiDB SQL Editor
+after selecting the EduVoice database. They create and seed the attachment ID
+sequence without altering the existing `feedback_attachments.id` column:
+
+```sql
+CREATE TABLE IF NOT EXISTS feedback_attachment_id_sequence (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    PRIMARY KEY (id)
+);
+
+INSERT IGNORE INTO feedback_attachment_id_sequence (id)
+SELECT MAX(id) FROM feedback_attachments HAVING MAX(id) > 0;
+```
 
 ## Feedback workflow features
 

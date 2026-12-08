@@ -82,11 +82,20 @@ async function storeAttachments(executor, files, feedbackId, uploaderId) {
                 mime_type: file.mimetype,
                 size_bytes: file.size
             };
+            const [sequenceResult] = await executor.execute(
+                "INSERT INTO feedback_attachment_id_sequence () VALUES ()"
+            );
+            const attachmentId = sequenceResult.insertId;
+            if (!attachmentId) {
+                throw new Error("Failed to generate attachment ID.");
+            }
+
             await executor.execute(
                 `INSERT INTO feedback_attachments
-                    (feedback_id, uploader_id, storage_key, original_name, mime_type, size_bytes)
-                 VALUES (?, ?, ?, ?, ?, ?)`,
+                    (id, feedback_id, uploader_id, storage_key, original_name, mime_type, size_bytes)
+                 VALUES (?, ?, ?, ?, ?, ?, ?)`,
                 [
+                    attachmentId,
                     feedbackId,
                     uploaderId,
                     attachment.storage_key,

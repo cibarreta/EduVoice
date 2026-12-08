@@ -166,6 +166,14 @@ CREATE TABLE `feedback_attachments` (
 INSERT INTO `feedback_attachments` (`id`, `feedback_id`, `uploader_id`, `storage_key`, `original_name`, `mime_type`, `size_bytes`, `created_at`) VALUES
 (1, 3, 2, '83dac867-b1ac-4be0-8957-eaa4b6863d07.jpg', '7746f21eaa3410db13ac094b64515066.jpg', 'image/jpeg', 102361, '2026-10-22 04:22:54');
 
+CREATE TABLE `feedback_attachment_id_sequence` (
+  `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `feedback_attachment_id_sequence` (`id`)
+SELECT MAX(`id`) FROM `feedback_attachments` HAVING MAX(`id`) > 0;
+
 -- --------------------------------------------------------
 
 --
