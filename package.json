@@ -7,6 +7,7 @@
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "db:setup": "node src/scripts/setupDatabase.js",
+    "db:migrate-attachment-id": "node src/scripts/migrateAttachmentId.js",
     "db:seed-demo": "node src/scripts/seedDemoUsers.js"
   },
   "keywords": [],
