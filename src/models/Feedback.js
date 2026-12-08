@@ -14,26 +14,13 @@ async function createFeedback({
     assigned_to = null
 }, executor = db) {
 
-    // Generate a unique feedback ID.
-    const [sequenceResult] = await executor.execute(
-        "INSERT INTO feedback_id_sequence () VALUES ()"
-    );
-
-    const feedbackId = sequenceResult.insertId;
-
-    if (!feedbackId) {
-        throw new Error("Failed to generate feedback ID.");
-    }
-
-    // Insert the feedback using the generated ID.
-    await executor.execute(
+    const [result] = await executor.execute(
         `INSERT INTO feedback
-        (id, user_id, category_id, title, description, type,
+        (user_id, category_id, title, description, type,
          is_anonymous, priority, student_department_id,
          department_id, assigned_to)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
-            feedbackId,
             user_id,
             category_id,
             title,
@@ -46,6 +33,11 @@ async function createFeedback({
             assigned_to
         ]
     );
+
+    const feedbackId = result.insertId;
+    if (!feedbackId) {
+        throw new Error("Failed to generate feedback ID.");
+    }
 
     return feedbackId;
 }
