@@ -7,6 +7,7 @@
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "db:setup": "node src/scripts/setupDatabase.js",
+    "db:migrate-auto-increment-ids": "node src/scripts/migrateAutoIncrementIds.js",
     "db:seed-demo": "node src/scripts/seedDemoUsers.js"
   },
   "keywords": [],

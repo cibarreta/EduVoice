@@ -77,6 +77,11 @@ Tourism, Hospitality and Business Management, and Buhi Campus) and safely adds
 the feature columns to an existing EduVoice database. Re-run `npm run db:setup`
 after upgrading to apply the migration.
 
+For an existing database whose `feedback`, `notifications`, or `audit_logs` ID
+column is not auto-incrementing, run `npm run db:migrate-auto-increment-ids`
+once after deploying. The migration preserves each ID column's numeric type and
+requires it to have a unique index.
+
 ## Feedback workflow features
 
 - Students use one submission form and choose whether each submission is
