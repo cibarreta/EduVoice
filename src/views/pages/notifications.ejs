@@ -59,6 +59,38 @@
                         </tbody>
                     </table>
                 </div>
+                <div class="cards-grid notification-cards">
+                    <% notifications.forEach(item => {
+                        const detailPath = user.role === "admin"
+                            ? `/admin/submissions/${item.feedback_id}`
+                            : user.role === "staff"
+                                ? `/staff/submissions/${item.feedback_id}`
+                                : `/student/submissions/${item.feedback_id}`;
+                    %>
+                        <article class="submission-card-item">
+                            <div class="card-header">
+                                <h3 class="card-title"><%= item.title %></h3>
+                                <% if (!item.read_at) { %>
+                                    <span class="badge badge-status-progress">New</span>
+                                <% } %>
+                            </div>
+                            <p class="card-meta"><%= item.message %></p>
+                            <p class="card-meta"><%= new Date(item.created_at).toLocaleString() %></p>
+                            <div class="card-footer">
+                                <% if (item.feedback_id) { %>
+                                    <a class="button button-outline button-sm" href="<%= detailPath %>">Open</a>
+                                <% } %>
+                                <% if (!item.read_at) { %>
+                                    <form action="/notifications/<%= item.id %>/read" method="POST">
+                                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                        <input type="hidden" name="return_to" value="/notifications">
+                                        <button class="button button-outline button-sm" type="submit">Mark read</button>
+                                    </form>
+                                <% } %>
+                            </div>
+                        </article>
+                    <% }) %>
+                </div>
             <% } %>
         </main>
         <footer class="app-footer"><p>&copy; 2026 EduVoice. All rights reserved.</p></footer>
