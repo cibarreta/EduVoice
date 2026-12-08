@@ -4084,6 +4084,35 @@ body {
         border-radius: 14px;
     }
 
+    .submission-row {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .submission-row-main {
+        width: 100%;
+    }
+
+    .submission-row-title {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .submission-row-meta {
+        flex-wrap: wrap;
+        gap: 6px 12px;
+    }
+
+    .meta-category::before {
+        margin-right: 6px;
+    }
+
+    .submission-row-right {
+        width: 100%;
+    }
+
     .detail-card,
     .form-card {
         padding: 18px 16px;
