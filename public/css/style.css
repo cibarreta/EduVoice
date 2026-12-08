@@ -3768,6 +3768,19 @@ body {
     margin-top: 12px;
 }
 
+.profile-hero-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.profile-hero-info .email {
+    overflow-wrap: anywhere;
+}
+
+.profile-hero-tags {
+    flex-wrap: wrap;
+}
+
 .info-chip {
     display: inline-flex;
     align-items: center;
