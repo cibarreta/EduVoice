@@ -33,6 +33,22 @@
                         </tbody>
                     </table>
                 </div>
+                <div class="cards-grid">
+                    <% logs.forEach(log => { %>
+                        <article class="submission-card-item">
+                            <div class="card-header">
+                                <h3 class="card-title"><%= log.action %></h3>
+                                <span class="ref-id"><%= log.entity_type %><%= log.entity_id ? ` #${log.entity_id}` : "" %></span>
+                            </div>
+                            <p class="card-meta">
+                                <span><%= log.actor_name || "System" %></span>
+                                <% if (log.actor_email) { %><span><%= log.actor_email %></span><% } %>
+                            </p>
+                            <p class="card-meta"><%= new Date(log.created_at).toLocaleString() %></p>
+                            <p class="card-meta"><%= log.details ? (typeof log.details === "string" ? log.details : JSON.stringify(log.details)) : "—" %></p>
+                        </article>
+                    <% }) %>
+                </div>
             <% } %>
         </main>
         <footer class="app-footer"><p>&copy; 2026 EduVoice. All rights reserved.</p></footer>
